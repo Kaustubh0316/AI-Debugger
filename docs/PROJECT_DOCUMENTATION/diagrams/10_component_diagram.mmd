@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Frontend["Frontend (frontend/src/)"]
+        App["App.jsx"] --> Layout["AppLayout.jsx"]
+        Layout --> Nav["NavigationPanel.jsx"]
+        Layout --> Work["MainWorkspace.jsx"]
+        Work --> Editor["CodeEditor.jsx (CodeMirror)"]
+        Layout --> Ctrl["AIControlPanel.jsx"]
+    end
+
+    subgraph Backend["Backend (backend/)"]
+        Main["main.py (Flask :5001)"]
+        DB["database.py (SQLite)"]
+        Exec["code_executor.py (Docker)"]
+        Rep["report_generator.py (.md)"]
+        Main --> DB
+        Main --> Exec
+        Main --> Rep
+    end
+
+    subgraph AI["AI Layer (ai/)"]
+        Svc["ai_service.py"]
+        Prompts["prompts.py"]
+        Skills["skills.py"]
+        Svc --> Prompts
+        Svc --> Skills
+    end
+
+    Work -->|"/api/*"| Main
+    Nav -->|"/api/sessions*"| Main
+    Main --> Svc

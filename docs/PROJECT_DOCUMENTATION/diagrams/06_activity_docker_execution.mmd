@@ -1,0 +1,11 @@
+flowchart TD
+    Start(["Start"]) --> Click["Student Clicks Test Code"]
+    Click --> Valid{"Code Non-Empty\n& <= 10,000 chars?"}
+    Valid -->|"No"| Err["Show Validation Error"] --> End(["End"])
+    Valid -->|"Yes"| DockerCheck{"Docker CLI &\nDaemon Available?"}
+    DockerCheck -->|"No"| Unavail["Return 503 DOCKER_UNAVAILABLE\n(Never Run on Host)"] --> End
+    DockerCheck -->|"Yes"| Spawn["Spawn python:3.12-slim Container\n(--network none, --user 65534, --read-only)"]
+    Spawn --> Stream["Stream Code via stdin;\nRead Bounded stdout/stderr"]
+    Stream --> Wait{"Finished within\n5s Timeout?"}
+    Wait -->|"No"| Kill["Kill Process & docker rm -f Cleanup"] --> Timeout["Display Timeout Status"] --> End
+    Wait -->|"Yes"| Result["Display stdout, stderr & exit_code"] --> End

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520">
+  <defs>
+    <style>
+      .bg { fill: #080808; }
+      .box { fill: #111111; stroke: #404040; stroke-width: 1.5; rx: 10; }
+      .subbox { fill: #181818; stroke: #303030; stroke-width: 1; rx: 6; }
+      .title { fill: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; font-weight: 700; }
+      .subtitle { fill: #C4C4C4; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; }
+      .muted { fill: #858585; font-family: SFMono-Regular, Consolas, monospace; font-size: 11px; }
+      .arrow { stroke: #C4C4C4; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#C4C4C4" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="920" height="520" />
+  <text x="460" y="34" text-anchor="middle" class="title">DebugLab — System Architecture (Case Study No. 36)</text>
+
+  <!-- Frontend -->
+  <rect class="box" x="60" y="58" width="800" height="105" />
+  <text x="460" y="84" text-anchor="middle" class="title">React + Vite Frontend (Port 5173)</text>
+  <rect class="subbox" x="85" y="100" width="215" height="46" />
+  <text x="192" y="121" text-anchor="middle" class="subtitle">NavigationPanel</text>
+  <text x="192" y="137" text-anchor="middle" class="muted">Session History &amp; Restore</text>
+
+  <rect class="subbox" x="325" y="100" width="270" height="46" />
+  <text x="460" y="121" text-anchor="middle" class="subtitle">MainWorkspace + CodeMirror</text>
+  <text x="460" y="137" text-anchor="middle" class="muted">Analyze Code | Test Code | Markdown</text>
+
+  <rect class="subbox" x="620" y="100" width="215" height="46" />
+  <text x="727" y="121" text-anchor="middle" class="subtitle">AIControlPanel</text>
+  <text x="727" y="137" text-anchor="middle" class="muted">Skills &amp; Depth (Collapsible)</text>
+
+  <!-- Proxy Arrow -->
+  <line class="arrow" x1="460" y1="163" x2="460" y2="212" />
+  <text x="472" y="192" class="muted">/api/* Vite Proxy -&gt; 127.0.0.1:5001</text>
+
+  <!-- Flask Backend -->
+  <rect class="box" x="110" y="215" width="700" height="92" />
+  <text x="460" y="241" text-anchor="middle" class="title">Flask Backend API (backend/main.py — Port 5001, 64 KB Limit)</text>
+  <text x="460" y="264" text-anchor="middle" class="muted">GET /api/health  |  POST /api/analyze  |  POST /api/execute</text>
+  <text x="460" y="286" text-anchor="middle" class="muted">GET /api/sessions  |  GET /api/sessions/&lt;id&gt;  |  DELETE /api/sessions/&lt;id&gt;</text>
+
+  <!-- Three Downstream Arrows -->
+  <line class="arrow" x1="230" y1="307" x2="180" y2="365" />
+  <line class="arrow" x1="460" y1="307" x2="460" y2="365" />
+  <line class="arrow" x1="690" y1="307" x2="740" y2="365" />
+
+  <!-- Gemini AI Layer -->
+  <rect class="box" x="50" y="368" width="260" height="122" />
+  <text x="180" y="394" text-anchor="middle" class="title">Gemini AI Service (ai/)</text>
+  <text x="180" y="416" text-anchor="middle" class="subtitle">prompts.py + skills.py + ai_service.py</text>
+  <text x="180" y="438" text-anchor="middle" class="muted">google-genai SDK (.env key)</text>
+  <text x="180" y="458" text-anchor="middle" class="muted">8-Part Tutoring + Redaction</text>
+  <text x="180" y="476" text-anchor="middle" class="muted">Suggestions Only (Never Auto-Run)</text>
+
+  <!-- SQLite Database -->
+  <rect class="box" x="335" y="368" width="250" height="122" />
+  <text x="460" y="394" text-anchor="middle" class="title">SQLite Database</text>
+  <text x="460" y="416" text-anchor="middle" class="subtitle">backend/database.py</text>
+  <text x="460" y="438" text-anchor="middle" class="muted">data/debuglab.db</text>
+  <text x="460" y="458" text-anchor="middle" class="muted">Table: debugging_sessions</text>
+  <text x="460" y="476" text-anchor="middle" class="muted">Parameterized SQL (?)</text>
+
+  <!-- Docker Executor -->
+  <rect class="box" x="610" y="368" width="260" height="122" />
+  <text x="740" y="394" text-anchor="middle" class="title">Docker Execution</text>
+  <text x="740" y="416" text-anchor="middle" class="subtitle">backend/code_executor.py</text>
+  <text x="740" y="438" text-anchor="middle" class="muted">python:3.12-slim (stdin)</text>
+  <text x="740" y="458" text-anchor="middle" class="muted">--network none | --user 65534</text>
+  <text x="740" y="476" text-anchor="middle" class="muted">0.5 CPU | 128m | 5s Timeout | --rm</text>
+</svg>

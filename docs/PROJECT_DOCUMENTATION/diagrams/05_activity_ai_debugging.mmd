@@ -1,0 +1,13 @@
+flowchart TD
+    Start(["Start"]) --> Enter["Enter Python Code & Problem Description"]
+    Enter --> Select["Select Skills & Learning Level"]
+    Select --> Click["Click Analyze Code"]
+    Click --> Valid{"Client & Server\nValidation OK?"}
+    Valid -->|"No"| Err["Display Accessible Error Alert"] --> End(["End"])
+    Valid -->|"Yes"| Build["Build 8-Part Prompt (prompts.py)"]
+    Build --> Call["Call Gemini API (ai_service.py)"]
+    Call --> RespOK{"API Success?"}
+    RespOK -->|"No"| Redact["Redact Key & Show Safe Error"] --> End
+    RespOK -->|"Yes"| Save["Save Session to SQLite"]
+    Save --> Render["Render Markdown Explanation (Suggestion Only)"]
+    Render --> Refresh["Refresh Session History"] --> End

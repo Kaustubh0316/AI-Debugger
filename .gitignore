@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment secrets
+.env
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+
+# Testing
+.pytest_cache/
+.coverage
+frontend/coverage/
+
+# Generated outputs
+outputs/test_results/*
+
+# System files
+.DS_Store
+
+# Local SQLite database
+data/
+*.db
+*.sqlite
+*.sqlite3

@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph Host["macOS Apple Silicon (ARM64) Development Host"]
+        Browser["Web Browser\nhttp://localhost:5173"]
+        Vite["Vite Dev Server\nNode.js (:5173)"]
+        Flask["Flask Server\nPython 3.14 .venv (:5001)"]
+        SQLite[("Local File\ndata/debuglab.db")]
+        DockerEngine["Docker Desktop Engine\n(python:3.12-slim Container)"]
+        Browser <--> Vite
+        Vite <-->|"/api Proxy"| Flask
+        Flask <--> SQLite
+        Flask <-->|"docker run --rm"| DockerEngine
+    end
+
+    GeminiCloud["Google Gemini API\n(External HTTPS Service)"]
+    Flask <-->|"google-genai SDK"| GeminiCloud

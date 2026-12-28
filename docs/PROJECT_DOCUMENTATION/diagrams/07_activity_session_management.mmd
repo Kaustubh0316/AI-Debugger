@@ -1,0 +1,9 @@
+flowchart TD
+    Start(["Start"]) --> Load["Fetch GET /api/sessions on App Mount"]
+    Load --> Action{"User Action"}
+    Action -->|"Select Session"| FetchOne["GET /api/sessions/<id>"]
+    FetchOne --> Restore["Restore Code, Description, Skills,\nLearning Level & AI Analysis;\nReset Execution Output"]
+    Action -->|"Delete Session"| Del["DELETE /api/sessions/<id>"]
+    Del --> Remove["Remove from List;\nReset Workspace if Active"]
+    Action -->|"New Session"| Reset["Reset Code, Description & Analysis"]
+    Action -->|"Export Report"| Report["POST /api/sessions/<id>/report -> Download .md"]

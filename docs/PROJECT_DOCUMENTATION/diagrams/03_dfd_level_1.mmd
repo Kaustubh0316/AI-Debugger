@@ -1,0 +1,16 @@
+flowchart TD
+    User["Student"] -->|"1. Edit Code & Settings"| P1(("1.0\nInput & UI\nValidation"))
+    P1 -->|"POST /api/analyze"| P2(("2.0\nAI Analysis &\nSkill Validation"))
+    P2 -->|"Prompt"| Gemini["Google Gemini API"]
+    Gemini -->|"Explanation"| P2
+    P2 -->|"Save Session"| DB[("D1: debugging_sessions")]
+    P2 -->|"Analysis + session_id"| User
+
+    P1 -->|"POST /api/execute"| P3(("3.0\nDocker Isolated\nExecution"))
+    P3 -->|"stdin"| Docker["python:3.12-slim"]
+    Docker -->|"stdout/stderr/exit_code"| P3
+    P3 -->|"Execution Output"| User
+
+    User -->|"GET/DELETE /sessions"| P4(("4.0\nSession History &\nReport Generator"))
+    P4 <-->|"Read / Delete"| DB
+    P4 -->|"Session / .md Report"| User

@@ -1,0 +1,12 @@
+flowchart TD
+    User["User (Student / Beginner Programmer)"] --> React["React Frontend (:5173)\nApp.jsx, AppLayout.jsx, NavigationPanel.jsx,\nMainWorkspace.jsx, CodeEditor.jsx, AIControlPanel.jsx"]
+    React -->|"/api/* (Vite Proxy)"| Flask["Flask Backend API (:5001)\n/api/health, /api/analyze, /api/execute,\n/api/sessions, /api/sessions/<id>, /api/sessions/<id>/report"]
+
+    Flask -->|"AI Analysis Path"| AISvc["AI Service (ai/ai_service.py)\nprompts.py + skills.py"]
+    AISvc -->|"google-genai SDK"| Gemini["Google Gemini API"]
+
+    Flask -->|"Code Execution Path"| Exec["Code Executor (backend/code_executor.py)\nPopen + Bounded Stream Readers"]
+    Exec -->|"docker run --rm --network none"| Docker["Docker Container (python:3.12-slim)"]
+
+    Flask -->|"Persistence Path"| DB["Database Layer (backend/database.py)\nParameterized SQLite Queries"]
+    DB --> SQLite[("SQLite (data/debuglab.db)\ndebugging_sessions")]

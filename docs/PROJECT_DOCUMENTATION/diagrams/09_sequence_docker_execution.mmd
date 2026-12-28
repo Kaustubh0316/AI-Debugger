@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor User
+    participant React as React Frontend (:5173)
+    participant Flask as Flask API (:5001)
+    participant Exec as Code Executor (backend/code_executor.py)
+    participant Docker as Docker Container (python:3.12-slim)
+
+    User->>React: Explicitly click Test code
+    React->>Flask: POST /api/execute {code}
+    Flask->>Exec: execute_python_code(code)
+    Exec->>Docker: Popen(docker run --rm --network none ...) + stdin(code)
+    Docker-->>Exec: stdout / stderr (bounded) + exit_code
+    Exec-->>Flask: {status, stdout, stderr, exit_code}
+    Flask-->>React: 200 {success: true, execution}
+    React-->>User: Display Execution Output (separate from AI)

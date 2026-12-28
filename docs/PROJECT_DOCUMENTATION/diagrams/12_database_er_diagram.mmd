@@ -1,0 +1,11 @@
+erDiagram
+    DEBUGGING_SESSIONS {
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT title "NOT NULL"
+        TEXT code "NOT NULL"
+        TEXT problem_description "NOT NULL"
+        TEXT enabled_skills "NOT NULL (JSON array)"
+        TEXT learning_level "NOT NULL"
+        TEXT analysis "NOT NULL"
+        TEXT created_at "NOT NULL (UTC ISO-8601)"
+    }

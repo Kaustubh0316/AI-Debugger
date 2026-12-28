@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User
+    participant React as React Frontend (:5173)
+    participant Flask as Flask API (:5001)
+    participant AI as AI Service (ai/)
+    participant Gemini as Google Gemini API
+    participant DB as SQLite (data/debuglab.db)
+
+    User->>React: Edit code, select skills/level, click Analyze code
+    React->>Flask: POST /api/analyze {code, description, skills, level}
+    Flask->>AI: analyze_code(...)
+    AI->>AI: validate_inputs() + build_analysis_prompt()
+    AI->>Gemini: models.generate_content(model, contents)
+    Gemini-->>AI: 8-part tutoring Markdown
+    AI-->>Flask: analysis_text
+    Flask->>DB: create_session(...)
+    DB-->>Flask: saved_session (id)
+    Flask-->>React: 200 {success: true, analysis, session_id}
+    React-->>User: Display Markdown explanation (Suggestion only)

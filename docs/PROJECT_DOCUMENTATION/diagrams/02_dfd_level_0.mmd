@@ -1,0 +1,7 @@
+flowchart LR
+    User["Student / User"] -->|"Python Code, Problem Description,\nSkills, Learning Level, Clicks"| System(("0.0\nDebugLab\nSystem"))
+    System -->|"8-Part AI Explanation,\nExecution Output, Session History,\nMarkdown Report"| User
+    System -->|"Tutoring Prompt"| Gemini["Google Gemini API"]
+    Gemini -->|"Structured Explanation"| System
+    System -->|"Python Code via stdin"| Docker["Docker Container\n(python:3.12-slim)"]
+    Docker -->|"stdout, stderr, exit_code"| System
